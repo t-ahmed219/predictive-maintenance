@@ -91,10 +91,10 @@ Accuracy was deliberately avoided — a model predicting everything as healthy w
 
 ## Key Findings
 
-- **XGBoost achieved the best performance** on both AUROC and F1-score — gradient boosting's sequential error correction suits sensor degradation patterns well
-- **Rolling mean features were the most important predictors** — raw sensor readings are noisy; smoothed trends carry more signal
-- **SHAP analysis** identified the top sensors driving predictions, allowing engineers to focus monitoring on the most informative readings
-- The dataset is imbalanced (~75% healthy, ~25% near failure) — `class_weight` and `scale_pos_weight` were essential to prevent models from ignoring the minority class
+- **Random Forest performed best on both AUROC (0.986) and F1 (0.844), catching 19 of 25 near-failure engines in the test set with one false alarm. The neural network had perfect precision but lower recall (0.68), and XGBoost scored lowest (AUROC 0.974, F1 0.792).
+- **Rolling mean features were the most important predictors: raw sensor readings are noisy, and 5-cycle smoothed trends carry more signal.
+- **SHAP analysis (on the XGBoost model) identified the sensors driving predictions, so engineers can focus monitoring on the most informative readings.
+- The training data is imbalanced (85% healthy, 15% near failure), so class_weight and scale_pos_weight were essential to stop models ignoring the minority class. Models were evaluated on F1 and AUROC rather than accuracy.
 
 ---
 
